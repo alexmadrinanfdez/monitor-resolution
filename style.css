@@ -1,3 +1,11 @@
+:root {
+  --color-bg: #fffaf8;
+  --color-text: #3a1d25;
+  --color-accent: #de6b5c;
+  --color-width: #9ec7dc;
+  --color-height: #7fcdbd;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10,6 +18,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: Yanone Kaffeesatz;
   font-weight: bold;
   font-size: 1.1em;
@@ -22,7 +32,7 @@ h1 {
 }
 
 a {
-  color: rgb(250, 128, 114);
+  color: var(--color-accent);
   text-decoration: none;
 }
 
@@ -33,7 +43,8 @@ svg {
 table {
   border-collapse: collapse;
   font-size: 1.1em;
-  color: rgb(70, 18, 32);
+  color: var(--color-text);
+  background: var(--color-bg);
   border: none;
   border-radius: 5px;
   overflow: hidden;
@@ -43,7 +54,7 @@ th,
 td {
   padding: 0.4em 0.8em;
   text-align: left;
-  border-bottom: 1px dashed rgba(70, 18, 32, 0.5);
+  border-bottom: 1px dashed color-mix(in oklab, var(--color-text) 45%, transparent);
 }
 
 tr:last-child th,
@@ -52,7 +63,7 @@ tr:last-child td {
 }
 
 tbody tr:nth-child(odd) th {
-  background: rgba(250, 128, 114, 0.15);
+  background: color-mix(in oklab, var(--color-accent) 12%, transparent);
 }
 
 #wxh {
@@ -64,22 +75,22 @@ tbody tr:nth-child(odd) th {
 #wline {
   position: fixed;
   bottom: 5%;
-  stroke: rgb(169, 204, 227);
+  stroke: var(--color-width);
 }
 
 #hline {
   position: fixed;
   top: 0;
   right: 5%;
-  stroke: rgb(162, 217, 206);
+  stroke: var(--color-height);
 }
 
 #width {
-  color: rgb(169, 204, 227);
+  color: var(--color-width);
 }
 
 #height {
-  color: rgb(162, 217, 206);
+  color: var(--color-height);
 }
 
 #actions {
@@ -98,10 +109,10 @@ tbody tr:nth-child(odd) th {
 }
 
 button {
-  background: rgba(140, 47, 57, 0.3);
-  border: 2px solid rgb(70, 18, 32);
+  background: color-mix(in oklab, var(--color-accent) 70%, transparent);
+  border: 2px solid var(--color-text);
   border-radius: 2px;
-  color: rgb(70, 18, 32);
+  color: var(--color-text);
   cursor: pointer;
   font: inherit;
   padding: .6em 1.5em;
@@ -109,7 +120,7 @@ button {
 
 button:hover,
 button:focus-visible {
-  background: rgba(250, 128, 114, 0.3);
+  background: color-mix(in oklab, var(--color-accent) 30%, transparent);
 }
 
 button:active {
@@ -123,13 +134,13 @@ button:active {
 .tooltip .tooltiptext {
   visibility: hidden;
   width: 80vw;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: color-mix(in oklab, var(--color-text) 18%, var(--color-bg));
   border-radius: 6px;
   padding: 10px 0;
 
   /* Text inside */
   font-size: 0.5em;
-  color: black;
+  color: var(--color-text);
   text-align: center;
 
   /* Position the tooltip */
@@ -157,5 +168,5 @@ button:active {
   margin-left: -7px;
   border-width: 7px;
   border-style: solid;
-  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+  border-color: transparent transparent color-mix(in oklab, var(--color-text) 18%, var(--color-bg)) transparent;
 }
