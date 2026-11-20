@@ -32,11 +32,6 @@ h1 {
   font-size: clamp(1.75em, 4vw, 3.5em);
 }
 
-a {
-  color: var(--color-accent);
-  text-decoration: none;
-}
-
 svg {
   stroke-width: 5px;
 }
@@ -110,29 +105,33 @@ tbody tr:nth-child(odd) th {
 }
 
 button {
-  background: var(--color-shadow);
-  border: 2px solid var(--color-accent);
-  border-radius: 2px;
+  background: var(--color-bg);
+  border: 2.5px solid var(--color-accent);
+  border-radius: 5px;
   color: var(--color-text);
   cursor: pointer;
   font: inherit;
   padding: .6em 1.5em;
+  transition: all 0.1s;
 }
 
 button:hover,
 button:focus-visible {
   background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 button:active {
   transform: translateY(1px);
 }
 
-.tooltip {
+.hastooltip {
   position: relative;
+  color: var(--color-accent);
+  cursor: help;
 }
 
-.tooltip .tooltiptext {
+.hastooltip .tooltiptext {
   visibility: hidden;
   width: 80vw;
   background-color: var(--color-shadow);
@@ -153,15 +152,15 @@ button:active {
   margin-top: 5px;
 }
 
-.tooltip:hover .tooltiptext {
+.hastooltip:hover .tooltiptext {
   visibility: visible;
 }
 
-.tooltip:focus-within .tooltiptext {
+.hastooltip:focus-within .tooltiptext {
   visibility: visible;
 }
 
-.tooltip .tooltiptext::after {
+.hastooltip .tooltiptext::after {
   content: " ";
   position: absolute;
   bottom: 100%;
