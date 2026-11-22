@@ -53,6 +53,11 @@ td {
   border-bottom: 1px dashed var(--color-accent);
 }
 
+td {
+  text-align: right;
+  /* font-variant-numeric: tabular-nums; */
+}
+
 tr:last-child th,
 tr:last-child td {
   border-bottom: none;
