@@ -1,3 +1,12 @@
+:root {
+  --color-bg: #fbfbfb;
+  --color-text: #100c07;
+  --color-accent: #d96868;
+  --color-shadow: #f2f2f2;
+  --color-width: #91ae6e;
+  --color-height: #689d4b;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -10,6 +19,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: Yanone Kaffeesatz;
   font-weight: bold;
   font-size: 1.1em;
@@ -21,11 +32,6 @@ h1 {
   font-size: clamp(1.75em, 4vw, 3.5em);
 }
 
-a {
-  color: rgb(250, 128, 114);
-  text-decoration: none;
-}
-
 svg {
   stroke-width: 5px;
 }
@@ -33,7 +39,8 @@ svg {
 table {
   border-collapse: collapse;
   font-size: 1.1em;
-  color: rgb(70, 18, 32);
+  color: var(--color-text);
+  background: var(--color-bg);
   border: none;
   border-radius: 5px;
   overflow: hidden;
@@ -43,7 +50,12 @@ th,
 td {
   padding: 0.4em 0.8em;
   text-align: left;
-  border-bottom: 1px dashed rgba(70, 18, 32, 0.5);
+  border-bottom: 1px dashed var(--color-accent);
+}
+
+td {
+  text-align: right;
+  /* font-variant-numeric: tabular-nums; */
 }
 
 tr:last-child th,
@@ -52,7 +64,7 @@ tr:last-child td {
 }
 
 tbody tr:nth-child(odd) th {
-  background: rgba(250, 128, 114, 0.15);
+  background: var(--color-shadow);
 }
 
 #wxh {
@@ -64,22 +76,22 @@ tbody tr:nth-child(odd) th {
 #wline {
   position: fixed;
   bottom: 5%;
-  stroke: rgb(169, 204, 227);
+  stroke: var(--color-width);
 }
 
 #hline {
   position: fixed;
   top: 0;
   right: 5%;
-  stroke: rgb(162, 217, 206);
+  stroke: var(--color-height);
 }
 
 #width {
-  color: rgb(169, 204, 227);
+  color: var(--color-width);
 }
 
 #height {
-  color: rgb(162, 217, 206);
+  color: var(--color-height);
 }
 
 #actions {
@@ -98,38 +110,42 @@ tbody tr:nth-child(odd) th {
 }
 
 button {
-  background: rgba(140, 47, 57, 0.3);
-  border: 2px solid rgb(70, 18, 32);
-  border-radius: 2px;
-  color: rgb(70, 18, 32);
+  background: var(--color-bg);
+  border: 2.5px solid var(--color-accent);
+  border-radius: 5px;
+  color: var(--color-text);
   cursor: pointer;
   font: inherit;
   padding: .6em 1.5em;
+  transition: all 0.1s;
 }
 
 button:hover,
 button:focus-visible {
-  background: rgba(250, 128, 114, 0.3);
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 button:active {
   transform: translateY(1px);
 }
 
-.tooltip {
+.hastooltip {
   position: relative;
+  color: var(--color-accent);
+  cursor: help;
 }
 
-.tooltip .tooltiptext {
+.hastooltip .tooltiptext {
   visibility: hidden;
   width: 80vw;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: var(--color-shadow);
   border-radius: 6px;
   padding: 10px 0;
 
   /* Text inside */
   font-size: 0.5em;
-  color: black;
+  color: var(--color-text);
   text-align: center;
 
   /* Position the tooltip */
@@ -141,15 +157,15 @@ button:active {
   margin-top: 5px;
 }
 
-.tooltip:hover .tooltiptext {
+.hastooltip:hover .tooltiptext {
   visibility: visible;
 }
 
-.tooltip:focus-within .tooltiptext {
+.hastooltip:focus-within .tooltiptext {
   visibility: visible;
 }
 
-.tooltip .tooltiptext::after {
+.hastooltip .tooltiptext::after {
   content: " ";
   position: absolute;
   bottom: 100%;
@@ -157,5 +173,5 @@ button:active {
   margin-left: -7px;
   border-width: 7px;
   border-style: solid;
-  border-color: transparent transparent rgba(0, 0, 0, 0.1) transparent;
+  border-color: transparent transparent var(--color-shadow) transparent;
 }
