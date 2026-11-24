@@ -97,6 +97,21 @@ function scheduleRefresh() {
   });
 }
 
+function toggleTheme() {
+  const isDark = document.documentElement.dataset.theme !== "dark"; // toggle
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+
+  const toggle = document.getElementById("theme-toggle");
+  toggle.setAttribute("aria-checked", String(isDark));
+  toggle.setAttribute("aria-label", `Use ${isDark ? "light" : "dark"} mode`);
+  toggle.querySelector(".theme-toggle-icon").textContent = isDark ? String.fromCharCode(0x2600) : String.fromCharCode(0x263E);
+}
+
+const themeToggle = document.getElementById("theme-toggle");
+themeToggle.addEventListener("click", toggleTheme);
+
+document.documentElement.dataset.theme = "light"; // default to light mode
+
 window.addEventListener("resize", scheduleRefresh);
 window.addEventListener("orientationchange", scheduleRefresh);
 if (window.visualViewport) {
