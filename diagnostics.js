@@ -104,7 +104,6 @@ function toggleTheme() {
   const toggle = document.getElementById("theme-toggle");
   toggle.setAttribute("aria-checked", String(isDark));
   toggle.setAttribute("aria-label", `Use ${isDark ? "light" : "dark"} mode`);
-  toggle.querySelector(".theme-toggle-icon").textContent = isDark ? String.fromCharCode(0x2600) : String.fromCharCode(0x263E);
 }
 
 const themeToggle = document.getElementById("theme-toggle");

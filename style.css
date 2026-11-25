@@ -146,8 +146,22 @@ button:active {
 }
 
 .theme-toggle-icon {
-  font-size: 1.25em;
-  line-height: 1;
+  width: 25px;
+  height: 25px;
+  stroke: var(--color-text);
+  fill: var(--color-text);
+  stroke-linecap: round;
+  stroke-width: 2px;
+}
+
+.sun-icon,
+:root[data-theme="dark"] .moon-icon {
+  display: none;
+}
+
+:root[data-theme="dark"] .sun-icon,
+.moon-icon {
+  display: block;
 }
 
 .theme-toggle:active {
