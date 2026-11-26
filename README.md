@@ -25,6 +25,10 @@ The page has been [deployed with GitHub Pages](https://alexmadrinanfdez.github.i
 | Orientation | Whether the display is landscape or portrait. | Landscape |
 | Total screen pixels | The full pixel count of the screen. | 2,073,600 px |
 
+### Theme
+
+The page supports light and dark modes. It starts in the mode set by your system preference, and you can switch between themes using the moon/sun toggle in the left side.
+
 ## Project structure
 
 - `index.html`: page layout and display diagnostics table.
