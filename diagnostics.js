@@ -97,8 +97,8 @@ function scheduleRefresh() {
   });
 }
 
-function toggleTheme() {
-  const isDark = document.documentElement.dataset.theme !== "dark"; // toggle
+function setTheme(theme) {
+  const isDark = theme === "dark";
   document.documentElement.dataset.theme = isDark ? "dark" : "light";
 
   const toggle = document.getElementById("theme-toggle");
@@ -106,10 +106,16 @@ function toggleTheme() {
   toggle.setAttribute("aria-label", `Use ${isDark ? "light" : "dark"} mode`);
 }
 
+function toggleTheme() {
+  const currentTheme = document.documentElement.dataset.theme;
+  setTheme(currentTheme === "dark" ? "light" : "dark");
+}
+
 const themeToggle = document.getElementById("theme-toggle");
 themeToggle.addEventListener("click", toggleTheme);
 
-document.documentElement.dataset.theme = "light"; // default to light mode
+const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+setTheme(systemPrefersDark ? "dark" : "light");
 
 window.addEventListener("resize", scheduleRefresh);
 window.addEventListener("orientationchange", scheduleRefresh);
